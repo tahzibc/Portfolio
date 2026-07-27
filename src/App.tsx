@@ -13,7 +13,7 @@ const CONFIG = {
   location:       "Toronto, ON",
   linkedin:       "https://linkedin.com/in/tahzibchowdhury",
   portfolioUrl:   "https://tahzibc.com",
-  resumeUrl:      "#",   // ← swap for direct PDF link when ready
+  resumeUrl:      "https://github.com/tahzibc/Portfolio/blob/main/Tahzib%20Chowdhury%20-%20Resume.pdf?raw=true",   // ← swap for direct PDF link when ready
   caseStudiesUrl: "#",   // ← swap when case studies are added
 };
 
@@ -564,7 +564,7 @@ const FinalLevelPanel = ({ score, config }) => (
     </div>
     <div style={{display:"flex",gap:"12px",justifyContent:"center",flexWrap:"wrap"}}>
       <a href={`mailto:${config.email}`} className="btn btn-neon" style={{padding:"14px 28px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>✉ LET'S TALK</a>
-      <a href={config.resumeUrl} className="btn btn-outline" style={{padding:"14px 28px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>📄 MY RESUME</a>
+      <a href="https://github.com/tahzibc/Portfolio/blob/main/Tahzib%20Chowdhury%20-%20Resume.pdf?raw=true" className="btn btn-outline" style={{padding:"14px 28px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>📄 MY RESUME</a>
       <a href="#portfolio" className="btn btn-ghost" style={{padding:"14px 28px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>📁 FULL PORTFOLIO ↓</a>
     </div>
   </div>
@@ -582,7 +582,7 @@ const RecruiterMode = ({ config }) => (
     <div style={{fontSize:"13px",color:"#6b7a8d",marginBottom:"22px",lineHeight:1.85}}>Short on time? Everything you need — no game required.</div>
     <div style={{display:"flex",flexDirection:"column",gap:"10px"}}>
       {[
-        {icon:"📄",label:"View Resume",              href:config.resumeUrl,     accent:"#9CFF3B"},
+        {icon:"📄",label:"View Resume",              href:"https://github.com/tahzibc/Portfolio/blob/main/Tahzib%20Chowdhury%20-%20Resume.pdf?raw=true",     accent:"#9CFF3B"},
         {icon:"🌐",label:"Portfolio: tahzibc.com",   href:config.portfolioUrl,  accent:"#00e5ff"},
         {icon:"✉️", label:`Email: ${config.email}`,  href:`mailto:${config.email}`,accent:"#b46ef5"},
         {icon:"🔗",label:"LinkedIn: tahzibchowdhury",href:config.linkedin,      accent:"#0a97d9"},
@@ -744,7 +744,7 @@ const PortfolioSection = ({ config }) => (
         <div style={{fontSize:"14px",color:"#8899aa",lineHeight:1.95,maxWidth:"520px"}}>{config.tagline}</div>
         <div style={{display:"flex",gap:"10px",marginTop:"20px",flexWrap:"wrap"}}>
           <a href={`mailto:${config.email}`} className="btn btn-neon" style={{padding:"11px 22px",borderRadius:"4px",textDecoration:"none",display:"inline-block",fontSize:"10px"}}>✉ CONTACT</a>
-          <a href={config.resumeUrl}         className="btn btn-outline" style={{padding:"11px 22px",borderRadius:"4px",textDecoration:"none",display:"inline-block"}}>📄 RESUME</a>
+          <a href="https://github.com/tahzibc/Portfolio/blob/main/Tahzib%20Chowdhury%20-%20Resume.pdf?raw=true"        className="btn btn-outline" style={{padding:"11px 22px",borderRadius:"4px",textDecoration:"none",display:"inline-block"}}>📄 RESUME</a>
           <a href={config.linkedin}          className="btn btn-ghost"   style={{padding:"11px 22px",borderRadius:"4px",textDecoration:"none",display:"inline-block"}}>🔗 LINKEDIN</a>
           <a href={config.portfolioUrl}      className="btn btn-ghost"   style={{padding:"11px 22px",borderRadius:"4px",textDecoration:"none",display:"inline-block"}}>🌐 WEBSITE</a>
         </div>
@@ -875,7 +875,7 @@ const FinalCTA = ({ config }) => (
       </p>
       <div style={{display:"flex",gap:"12px",justifyContent:"center",flexWrap:"wrap"}}>
         <a href={`mailto:${config.email}`} className="btn btn-neon"   style={{padding:"15px 30px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>✉ EMAIL ME</a>
-        <a href={config.resumeUrl}         className="btn btn-outline" style={{padding:"15px 30px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>📄 VIEW RESUME</a>
+        <a href="https://github.com/tahzibc/Portfolio/blob/main/Tahzib%20Chowdhury%20-%20Resume.pdf?raw=true"         className="btn btn-outline" style={{padding:"15px 30px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>📄 VIEW RESUME</a>
         <a href={config.linkedin}          className="btn btn-ghost"   style={{padding:"15px 30px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>🔗 LINKEDIN</a>
         <a href={config.portfolioUrl}      className="btn btn-ghost"   style={{padding:"15px 30px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>🌐 TAHZIBC.COM</a>
       </div>
