@@ -371,25 +371,7 @@ const BootScreen = ({ onDone }) => {
   );
 };
 
-// ============================================================
-// NAVBAR
-// ============================================================
-const Navbar = ({ recruiter, onToggleRecruiter }) => (
-  <nav style={{position:"sticky",top:0,zIndex:600,background:"rgba(7,11,15,0.96)",borderBottom:"1px solid rgba(156,255,59,0.13)",padding:"0 20px",height:"52px",display:"flex",alignItems:"center",justifyContent:"space-between",backdropFilter:"blur(14px)"}}>
-    <div className="px neon flicker" style={{fontSize:"12px",letterSpacing:"1px"}}>&gt;_ TAHZIB_C</div>
-    <div className="nav-r" style={{display:"flex",alignItems:"center",gap:"14px"}}>
-      <button onClick={onToggleRecruiter} className="btn btn-purple" style={{padding:"7px 14px",borderRadius:"4px",fontSize:"10px",letterSpacing:"0.5px",...(recruiter?{background:"rgba(180,110,245,0.2)",borderColor:"#b46ef5"}:{})}}>
-        {recruiter?"◉":"○"} RECRUITER MODE
-      </button>
-      <div style={{display:"flex",alignItems:"center",gap:"6px",fontSize:"11px",color:"#5a6a7a"}}>
-        <span>🔊</span><span style={{color:"#9CFF3B"}}>ON</span>
-      </div>
-      <a href="#portfolio" className="btn btn-outline skip-btn" style={{padding:"8px 16px",borderRadius:"4px",textDecoration:"none",display:"inline-block",whiteSpace:"nowrap"}}>
-        SKIP TO PORTFOLIO →
-      </a>
-    </div>
-  </nav>
-);
+
 
 // ============================================================
 // MISSION SIDEBAR
@@ -583,7 +565,7 @@ const RecruiterMode = ({ config }) => (
     <div style={{display:"flex",flexDirection:"column",gap:"10px"}}>
       {[
         {icon:"📄",label:"View Resume",              href:"https://github.com/tahzibc/Portfolio/blob/main/Tahzib%20Chowdhury%20-%20Resume.pdf?raw=true",     accent:"#9CFF3B"},
-        {icon:"🌐",label:"Portfolio: tahzibc.com",   href:config.portfolioUrl,  accent:"#00e5ff"},
+        // {icon:"🌐",label:"Portfolio: tahzibc.com",   href:config.portfolioUrl,  accent:"#00e5ff"},
         {icon:"✉️", label:`Email: ${config.email}`,  href:`mailto:${config.email}`,accent:"#b46ef5"},
         {icon:"🔗",label:"LinkedIn: tahzibchowdhury",href:config.linkedin,      accent:"#0a97d9"},
         {icon:"📞",label:config.phone,               href:`tel:${config.phone}`,accent:"#ffd700"},
@@ -746,7 +728,7 @@ const PortfolioSection = ({ config }) => (
           <a href={`mailto:${config.email}`} className="btn btn-neon" style={{padding:"11px 22px",borderRadius:"4px",textDecoration:"none",display:"inline-block",fontSize:"10px"}}>✉ CONTACT</a>
           <a href="https://github.com/tahzibc/Portfolio/blob/main/Tahzib%20Chowdhury%20-%20Resume.pdf?raw=true"        className="btn btn-outline" style={{padding:"11px 22px",borderRadius:"4px",textDecoration:"none",display:"inline-block"}}>📄 RESUME</a>
           <a href={config.linkedin}          className="btn btn-ghost"   style={{padding:"11px 22px",borderRadius:"4px",textDecoration:"none",display:"inline-block"}}>🔗 LINKEDIN</a>
-          <a href={config.portfolioUrl}      className="btn btn-ghost"   style={{padding:"11px 22px",borderRadius:"4px",textDecoration:"none",display:"inline-block"}}>🌐 WEBSITE</a>
+          {/* <a href={config.portfolioUrl}      className="btn btn-ghost"   style={{padding:"11px 22px",borderRadius:"4px",textDecoration:"none",display:"inline-block"}}>🌐 WEBSITE</a> */}
         </div>
       </div>
     </div>
@@ -877,7 +859,7 @@ const FinalCTA = ({ config }) => (
         <a href={`mailto:${config.email}`} className="btn btn-neon"   style={{padding:"15px 30px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>✉ EMAIL ME</a>
         <a href="https://github.com/tahzibc/Portfolio/blob/main/Tahzib%20Chowdhury%20-%20Resume.pdf?raw=true"         className="btn btn-outline" style={{padding:"15px 30px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>📄 VIEW RESUME</a>
         <a href={config.linkedin}          className="btn btn-ghost"   style={{padding:"15px 30px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>🔗 LINKEDIN</a>
-        <a href={config.portfolioUrl}      className="btn btn-ghost"   style={{padding:"15px 30px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>🌐 TAHZIBC.COM</a>
+        {/* <a href={config.portfolioUrl}      className="btn btn-ghost"   style={{padding:"15px 30px",borderRadius:"6px",textDecoration:"none",display:"inline-block"}}>🌐 TAHZIBC.COM</a> */}
       </div>
     </div>
   </section>
@@ -886,12 +868,11 @@ const FinalCTA = ({ config }) => (
 // ============================================================
 // APP
 // ============================================================
-export default function App() {
+export default function HomePage({ recruiterMode }) {
   const [booted,         setBooted]         = useState(false);
-  const [recruiter,      setRecruiter]      = useState(false);
   const [gameStarted,    setGameStarted]    = useState(false);
   const [currentLevelIdx,setCurrentLevelIdx]= useState(0);
-  const [showFinal,      setShowFinal]      = useState(false);
+  const [showFinal, setShowFinal] = useState(false);
   const [answered,       setAnswered]       = useState(false);
   const [selected,       setSelected]       = useState(null);
   const [isCorrect,      setIsCorrect]      = useState(false);
@@ -941,14 +922,13 @@ export default function App() {
       <CursorSparkle/>
       {!booted && <BootScreen onDone={()=>setBooted(true)}/>}
       <div style={{opacity:booted?1:0,transition:"opacity 0.6s ease"}}>
-        <Navbar recruiter={recruiter} onToggleRecruiter={()=>setRecruiter(v=>!v)}/>
         <div style={{maxWidth:"1380px",margin:"0 auto",padding:"16px"}}>
 
           {/* 3-column game dashboard */}
           <div className="layout" style={{display:"flex",gap:"14px",alignItems:"flex-start"}}>
             <MissionSidebar activeId={activeId} completedIds={completedIds} progress={progress}/>
             <div className="main-panel card-neon" style={{flex:1,borderRadius:"10px",overflow:"hidden",minWidth:0}}>
-              {recruiter
+              {recruiterMode
                 ? <RecruiterMode config={CONFIG}/>
                 : !gameStarted
                   ? <HeroPanel onStart={()=>setGameStarted(true)}/>
